@@ -11,6 +11,8 @@ fixes both the masks and the receiver at a_bar:
                    (Algorithm 1, closed loop)
   DR-static-rx     masks at the true affinity, receiver at a_bar (E3)
   DR-static        masks and receiver at a_bar, no pilots and no feedback
+                   (the fully static design of the paper; the paper's
+                   DR-static is DR-static-rx here)
   LMMSE-static     masks and LMMSE receiver at a_bar
 
 and reports the SER per embedding together with the correct embeddings per
