@@ -38,3 +38,13 @@ Rev5 experiments (2026-11-04), u24 server, ~/sse_rev/venv/bin/python
 The BERT-pool reruns (E2b, E2c, E9b) agree with the Mac E2 and E9 files
 within Monte Carlo error (largest gap 0.0019), and the u24 environment
 reproduces its own E21 rows exactly; see data/rev5_small_notes.txt.
+
+Second-round minor revision (2026-12-15), u24 server, ~/sse_rev/venv/bin/python
+(python 3.12.3 numpy 2.5.4 torch 2.11.0+cu128 scikit-learn 1.9.1):
+  GPU: extract_agnews_labels.py (re-encodes 512 pool sentences to confirm the
+  order; max abs difference 5.0e-6, data/agnews_labels_notes.txt).
+  CPU: exp12c_topic.py (E12c), with NPY_DISABLE_CPU_FEATURES="X86_V3 X86_V4
+  AVX512_ICL AVX512_SPR" as for E12b, so that build_tuples reproduces the E12
+  tuples (2,981 kept tuples; noise seed 0 gives the E12 SERs 0.609 and 0.240
+  at d_c=32 and 20 dB). Without the flag a few nearest-neighbor near-ties
+  resolve differently and the SERs move by up to 0.007.

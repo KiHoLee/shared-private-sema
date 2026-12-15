@@ -2,7 +2,7 @@
 
 Reproducibility package for "Semantic Multiple Access via Structured Shared-Private
 Embeddings in Mobile Networks" (Ki-Ho Lee, Hyun-Ho Choi, Jung-Ryun Lee; under review
-at IEEE Transactions on Mobile Computing, major revision 2026). Every figure and every
+at IEEE Transactions on Mobile Computing, minor revision 2026). Every figure and every
 number in the paper is regenerated from the files here.
 
 ## Layout
@@ -19,6 +19,37 @@ number in the paper is regenerated from the files here.
 - `docs/proof_proposition1.pdf` — complete proof of Proposition 1 (the three limits
   and the optimality property). The paper states the proposition with a short argument,
   and this note gives every step with the paper's notation and equation numbers.
+
+## Experiment labels used in the paper
+The paper numbers its experiments E1 to E12. A variant of an experiment
+carries the number of the experiment it extends and a letter suffix. When
+the paper writes "experiment Exx in [repository]", this table gives the
+script and data. Script and data file names keep the numbering used during
+development, so three labels differ from their file names (E3b, E9c, E9d).
+
+| Paper label | What it measures | Script | Data |
+|---|---|---|---|
+| E1 | receiver analysis versus affinity and SNR (Figs. 2-3) | `exp1_theory.py` | `e1_beta.csv`, `e1_snr.csv` |
+| E2 | structure optimization on BERT embeddings (Figs. 4-6) | `exp2_structure.py` | `e2_*.csv` |
+| E2b | misspecified shared dimension | `exp2b_dc_misspec.py` | `e2b_dc_misspec.csv`, `e2b_notes.txt` |
+| E2c | adapter gain versus SNR | `exp2c_adapter_snr.py` | `e2c_*.csv`, `e2c_notes.txt` |
+| E3 | mobility, tracker and pilot-free design (Figs. 7-8) | `exp3_mobility.py`, `exp3_closed_loop.py`, `exp19_static_masks.py`, `exp17_pilot_budget.py` | `e3_*.csv`, `e19_static_masks.csv`, `e17_pilot_budget.csv` |
+| E3b | causal and biased affinity calibration net of pilots | `exp19b_causal_average.py` | `e19b_causal_average.csv`, `e19b_perseed.csv`, `e19b_notes.txt` |
+| E4 | affinity mismatch (Fig. 9) | `exp4_mismatch.py`, `exp4_lmmse_ref.py` | `e4_mismatch.csv`, `e4_lmmse_ref.csv` |
+| E5 to E7 | receivers at matched side information (Fig. 10) | `exp5_learned.py`, `exp6_sideinfo.py`, `exp7_learned_sideinfo.py` | `e5_*.csv`, `e6_*`, `e7_learned_sideinfo.csv` |
+| E7b | side-informed attention receivers | `exp7b_learned_robustness.py`, `exp7b_summary.py` | `e7b_*.csv`, `e7b_notes.txt` |
+| E8 | partial sharing (Fig. 11) | `exp8_partial_sharing.py` | `e8_partial_sharing.csv` |
+| E8b | non-common fraction varying per sample | `exp8b_varying_kappa.py` | `e8b_varying_kappa*.csv`, `e8b_notes.txt` |
+| E9 | task-level retrieval (Table V) | `exp9_retrieval.py` | `e9_retrieval.csv`, `e9_threshold.csv` |
+| E9b | SER threshold per scheme and block | `exp9b_threshold_by_scheme.py` | `e9b_*.csv`, `e9b_notes.txt` |
+| E9c | retrieval versus SNR, covariance-aware DR and full-covariance LMMSE | `exp20_covariance_receiver.py` | `e20_covariance_receiver.csv`, `e20_notes.txt` |
+| E9d | full-covariance LMMSE variants, calibration sweep and receiver cost | `exp20b_fullcov_variants.py` | `e20b_*.csv`, `e20b_notes.txt` |
+| E10 | SER threshold and gain clip | `exp10_eval_choices.py`, `exp10b_clip_reference.py` | `e10_*.csv`, `e10b_*` |
+| E11 | phase, gain and imbalance errors (Fig. 13) | `exp11_impairments.py` | `e11_*.csv` |
+| E11b | symbol-level synchronization errors (Table VI) | `exp11b_sync.py` | `e11b_sync*.csv`, `e11b_notes.txt` |
+| E12 | unmodified corpus embeddings (Fig. 12; 30 dB in `exp16_scene_gap.py`) | `exp12_corpus.py` | `e12_corpus.csv`, `e16_scene_gap.csv` |
+| E12b | three sources of the share coefficients | `exp12b_sideinfo.py` | `e12b_sideinfo.csv`, `e12b_notes.txt` |
+| E12c | AG-News topic labels as an independently labeled task on the E12 tuples | `extract_agnews_labels.py`, `exp12c_topic.py` | `agnews_8000_labels.npy`, `e12c_topic.csv`, `e12c_notes.txt` |
 
 ## Figure to script to data
 | Figure | Script | Data |
@@ -52,22 +83,22 @@ number in the paper is regenerated from the files here.
 | Shared-only receiver, SER at tau = 0.45 (text) | `check_shared_only.py` | `e10_shared_only.csv`, `e10_shared_only_real.csv` |
 | Realized-mask check at two points (text) | `check_mask_realization.py` | `e_mask_check.csv` |
 | Realized-mask SNR sweep, inflated-noise receivers and MSE floor (text) | `check_mask_realization.py sweep` | `e_mask_sweep.csv`, `e_mask_floor.csv` |
-| E3 closed loop with masks fixed at the time average, net of pilots (text) | `exp19_static_masks.py` | `e19_static_masks.csv`, `e19_notes.txt` |
+| E3 fully static design, masks and receiver fixed at the time average (text) | `exp19_static_masks.py` | `e19_static_masks.csv`, `e19_notes.txt` |
 | Calibration over a noisy link (text) | `check_calibration_snr.py` | `e2_calibration_snr.csv` |
 | E3 speed sweep, per-seed SER and visited affinity (letter) | `exp3_speed_stats.py` | `e3_speed_seeds.csv`, `e3_speed_stats.txt` |
 | E20 covariance-aware DR and full-covariance LMMSE on BERT contents (text) | `exp20_covariance_receiver.py` | `e20_covariance_receiver.csv`, `e20_notes.txt` |
 | E21 PCA-ordered OMA, covariance-aware NOMA-SIC and retrieval-candidate statistics (text) | `exp21_conventional_references.py` | `e21_conventional_references.csv`, `e21_notes.txt` |
-| E20b full-covariance LMMSE variants, calibration sweep and receiver cost (text, Tables S2-S3) | `exp20b_fullcov_variants.py` | `e20b_fullcov_variants.csv`, `e20b_calib_sweep.csv`, `e20b_cost.csv`, `e20b_notes.txt` |
-| E19b causal and biased affinity estimates net of pilots (text, Tables S4-S5) | `exp19b_causal_average.py` | `e19b_causal_average.csv`, `e19b_perseed.csv`, `e19b_notes.txt` |
-| E8b sample-to-sample non-common fraction (Table S6) | `exp8b_varying_kappa.py` | `e8b_varying_kappa.csv`, `e8b_varying_kappa_summary.csv`, `e8b_notes.txt` |
-| E11b synchronization and gain errors at symbol level (text, Table VI, Table S7) | `exp11b_sync.py` | `e11b_sync.csv`, `e11b_sync_perseed.csv`, `e11b_notes.txt` |
-| E7b side-informed attention receivers (Fig. 10, Table S8) | `exp7b_learned_robustness.py`, `exp7b_summary.py` | `e7b_learned_robustness.csv`, `e7b_valcurve.csv`, `e7b_notes.txt`, `e7b_summary.txt` |
-| E12b three sources of the share coefficients (text, Table S9) | `exp12b_sideinfo.py` | `e12b_sideinfo.csv`, `e12b_notes.txt` |
-| E2b misspecified shared dimension (Table S10) | `exp2b_dc_misspec.py` | `e2b_dc_misspec.csv`, `e2b_notes.txt` |
-| E2c adapter gain versus SNR (Table S11) | `exp2c_adapter_snr.py` | `e2c_adapter_snr.csv`, `e2c_summary.csv`, `e2c_notes.txt`, `e2c_trainer_check.txt` |
-| E9b SER threshold per scheme and per block (Table S12) | `exp9b_threshold_by_scheme.py` | `e9b_threshold_by_scheme.csv`, `e9b_scheme_summary.csv`, `e9b_notes.txt` |
-| E10b gain clip (text, Table S13) | `exp10b_clip_reference.py` | `e10b_clip_reference.csv`, `e10b_notes.txt` |
-| E24 MS-COCO captions of one image as the users (Table S14) | `extract_coco_captions.py`, `exp24_coco_captions.py` | `e24_coco_captions.csv`, `e24_notes.txt`, `coco_pool_notes.txt` |
+| E20b full-covariance LMMSE variants, calibration sweep and receiver cost (text) | `exp20b_fullcov_variants.py` | `e20b_fullcov_variants.csv`, `e20b_calib_sweep.csv`, `e20b_cost.csv`, `e20b_notes.txt` |
+| E19b causal and biased affinity estimates net of pilots (text) | `exp19b_causal_average.py` | `e19b_causal_average.csv`, `e19b_perseed.csv`, `e19b_notes.txt` |
+| E8b sample-to-sample non-common fraction (text) | `exp8b_varying_kappa.py` | `e8b_varying_kappa.csv`, `e8b_varying_kappa_summary.csv`, `e8b_notes.txt` |
+| E11b synchronization and gain errors at symbol level (text, Table VI) | `exp11b_sync.py` | `e11b_sync.csv`, `e11b_sync_perseed.csv`, `e11b_notes.txt` |
+| E7b side-informed attention receivers (Fig. 10) | `exp7b_learned_robustness.py`, `exp7b_summary.py` | `e7b_learned_robustness.csv`, `e7b_valcurve.csv`, `e7b_notes.txt`, `e7b_summary.txt` |
+| E12b three sources of the share coefficients (text) | `exp12b_sideinfo.py` | `e12b_sideinfo.csv`, `e12b_notes.txt` |
+| E2b misspecified shared dimension (text) | `exp2b_dc_misspec.py` | `e2b_dc_misspec.csv`, `e2b_notes.txt` |
+| E2c adapter gain versus SNR (text) | `exp2c_adapter_snr.py` | `e2c_adapter_snr.csv`, `e2c_summary.csv`, `e2c_notes.txt`, `e2c_trainer_check.txt` |
+| E9b SER threshold per scheme and per block (text) | `exp9b_threshold_by_scheme.py` | `e9b_threshold_by_scheme.csv`, `e9b_scheme_summary.csv`, `e9b_notes.txt` |
+| E10b gain clip (text) | `exp10b_clip_reference.py` | `e10b_clip_reference.csv`, `e10b_notes.txt` |
+| E24 MS-COCO captions of one image as the users (first-round response letter) | `extract_coco_captions.py`, `exp24_coco_captions.py` | `e24_coco_captions.csv`, `e24_notes.txt`, `coco_pool_notes.txt` |
 | Small rev5 checks and device-side operation count (text) | `rev5_small_notes.py`, `device_cost.py` | `rev5_small_notes.txt`, `device_cost.txt` |
 | BERT embedding pool (input data) | `extract_bert_embeddings.py` | `bert_agnews_8000.pt`, `bert_pool_regen.txt` |
 
@@ -94,7 +125,14 @@ number in the paper is regenerated from the files here.
   annotation folder with `--ann`. It writes the BERT caption embeddings that
   `code/exp24_coco_captions.py --coco <folder>` reads.
 - The rev5 experiments (E2b, E2c, E7b, E8b, E9b, E10b, E11b, E12b, E19b, E20b and E24 above) ran in the GPU environment listed in
-  `data/environment.txt`.
+  `data/environment.txt`. In the paper E19b is E3b, E20 is E9c and E20b is E9d.
+- E12c (`code/exp12c_topic.py`) scores the E12 receivers on the human AG-News topic labels.
+  `code/extract_agnews_labels.py` recovers the label of every pool sentence by replaying the
+  pool selection and its seeded shuffle, and confirms the order by re-encoding 512 sentences
+  (max abs difference 5.0e-6). It needs `transformers`, `datasets` and the same AG-News mirror.
+  The labels ship as `data/agnews_8000_labels.npy`. E12c needs scikit-learn and, on x86 CPUs with
+  AVX-512, `NPY_DISABLE_CPU_FEATURES="X86_V3 X86_V4 AVX512_ICL AVX512_SPR"` so that the
+  nearest-neighbor tuples match E12 exactly (see `data/environment.txt`).
 
 Run `python3 code/exp1_theory.py` ... `python3 code/exp17_pilot_budget.py` to regenerate
 `data/`, then `python3 code/replot_all.py` to regenerate `fig/`.

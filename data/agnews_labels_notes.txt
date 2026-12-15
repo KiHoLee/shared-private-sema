@@ -1,0 +1,3 @@
+dataset wangrongsheng/ag_news, 8000 sentences
+label counts 0:1479 1:1814 2:2316 3:2391
+re-encoded first 512 sentences, max abs diff to shipped pool 5.01e-06
