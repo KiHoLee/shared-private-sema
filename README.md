@@ -54,7 +54,7 @@ development, so three labels differ from their file names (E3b, E9c, E9d).
 ## Figure to script to data
 | Figure | Script | Data |
 |---|---|---|
-| Fig. 1 | `fig1_system_r1.tex` (TikZ) | — |
+| Fig. 1 | system diagram, `fig/fig1_system_r1.pdf` | — |
 | Fig. 2 | `exp1_theory.py` | `e1_beta.csv` (the closed-form text uses `e1_dr_cf.csv` from `check_dr_closedform.py`) |
 | Fig. 3 | `exp1_theory.py` | `e1_snr.csv` |
 | Figs. 4–6 | `exp2_structure.py` | `e2_spectrum_multi.csv`, `e2_subspace_multi.csv`, `e2_ladder.csv` |
