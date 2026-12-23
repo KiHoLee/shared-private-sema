@@ -1,3 +1,6 @@
 .DS_Store
 __pycache__/
 *.pyc
+*.tex
+*.pdf
+!docs/proof_proposition1.pdf

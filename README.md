@@ -11,11 +11,12 @@ number in the paper is regenerated from the files here.
   conventional references (OMA, NOMA-SIC), and the main configuration block
   (`U_MAIN`, `D_SYN/DC_SYN`, `D_REAL/DC_REAL`, SNRs, pilot parameters, `TAU`, `H_MIN`, `MOB`).
 - `code/exp*.py` — one script per experiment; each writes its CSV to `data/`.
-- `code/replot_all.py` — regenerates every result figure in `fig/` from `data/` only.
+- `code/replot_all.py` — writes every result figure into `fig/` from `data/` only.
 - `code/check_*.py`, `code/lmmse_verify.py` — closed-form and optimality checks.
 - `code/overhead_accounting.py` — the pilot/feedback/calibration overhead accounting.
 - `data/` — raw results (CSV) and notes behind every figure and table.
-- `fig/` — figure PDFs as printed.
+- `fig/` — output folder for the figures. The scripts write the figure files here when
+  run; the figures themselves are not included.
 - `docs/proof_proposition1.pdf` — complete proof of Proposition 1 (the three limits
   and the optimality property). The paper states the proposition with a short argument,
   and this note gives every step with the paper's notation and equation numbers.
@@ -54,7 +55,7 @@ development, so three labels differ from their file names (E3b, E9c, E9d).
 ## Figure to script to data
 | Figure | Script | Data |
 |---|---|---|
-| Fig. 1 | system diagram, `fig/fig1_system_r1.pdf` | — |
+| Fig. 1 | system diagram (not included) | — |
 | Fig. 2 | `exp1_theory.py` | `e1_beta.csv` (the closed-form text uses `e1_dr_cf.csv` from `check_dr_closedform.py`) |
 | Fig. 3 | `exp1_theory.py` | `e1_snr.csv` |
 | Figs. 4–6 | `exp2_structure.py` | `e2_spectrum_multi.csv`, `e2_subspace_multi.csv`, `e2_ladder.csv` |
@@ -135,4 +136,4 @@ development, so three labels differ from their file names (E3b, E9c, E9d).
   nearest-neighbor tuples match E12 exactly (see `data/environment.txt`).
 
 Run `python3 code/exp1_theory.py` ... `python3 code/exp17_pilot_budget.py` to regenerate
-`data/`, then `python3 code/replot_all.py` to regenerate `fig/`.
+`data/`, then `python3 code/replot_all.py` to write the figures into `fig/`.
